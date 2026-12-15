@@ -33,15 +33,13 @@ button{font:inherit;color:inherit}
 .top-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(4vw,16px);min-height:56px}
 .brand{font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
 .nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-.nav a,.bag{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:10px 0;white-space:nowrap}
+.nav a{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:10px 0;white-space:nowrap}
 .nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
-.bag{font-variant-numeric:tabular-nums;color:var(--mute)}
 @media(max-width:600px){.top-in{gap:0 16px}.brand{flex-basis:100%;padding-top:4px}}
 </style>
 <header class="top"><div class="top-in">
   <a class="brand caps" href="#">Komplex analys</a>
   <nav class="nav" aria-label="Huvudmeny"><a href="#" data-r="hem">Bevis</a><a href="#satser" data-r="satser">Satser</a><a href="#ova" data-r="ova">Öva</a></nav>
-  <span class="bag" id="bag" title="Bevis du markerat att du kan">Kan 0/14</span>
 </div></header>
 
 <style>
@@ -165,7 +163,6 @@ const NM=['Cauchy–Riemanns ekvationer','Cauchys sats','Cauchys integralformel'
 let D=null,kan=new Set(),ovaMode=false;
 try{kan=new Set(JSON.parse(localStorage.getItem('ka-kan')||'[]'))}catch(e){}
 const save=()=>{try{localStorage.setItem('ka-kan',JSON.stringify([...kan]))}catch(e){}};
-const bag=()=>{$('#bag').textContent='Kan '+kan.size+'/14'};
 const fit=el=>el.querySelectorAll('mjx-container:not([display=true])').forEach(m=>{if(m.closest('.sw'))return;const p=m.parentElement.closest('p,li,td,div');if(p&&m.getBoundingClientRect().width>p.clientWidth+1)m.classList.add('wide')});
 const tex=(el)=>{if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(()=>MathJax.typesetPromise([el])).then(()=>fit(el)).catch(()=>{})};
 const two=n=>(n<9?'0':'')+(n+1);
@@ -191,7 +188,7 @@ function product(i,hide){
   set(!!hide);
   $('#tog').onclick=()=>set(!pw.classList.contains('hid'));
   pw.onclick=()=>{if(pw.classList.contains('hid'))set(false)};
-  $('#kb').onclick=e=>{kan.has(i)?kan.delete(i):kan.add(i);save();bag();e.currentTarget.setAttribute('aria-pressed',kan.has(i));e.currentTarget.textContent=kan.has(i)?'Kan det ✓':'Jag kan det'};
+  $('#kb').onclick=e=>{kan.has(i)?kan.delete(i):kan.add(i);save();e.currentTarget.setAttribute('aria-pressed',kan.has(i));e.currentTarget.textContent=kan.has(i)?'Kan det ✓':'Jag kan det'};
   tex(pp);
 }
 let built=false;
@@ -235,7 +232,7 @@ function gotoRef(label){
   document.querySelectorAll('.row.hit').forEach(r=>r.classList.remove('hit'));void row.offsetWidth;row.classList.add('hit');
 }
 document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)return;e.preventDefault();gotoRef(a.textContent)});
-bag();grid();
+grid();
 window.addEventListener('hashchange',route);
 fetch('satser.json').then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{$('#grid').insertAdjacentHTML('afterend','<p class="empty">Kunde inte läsa in satserna. Ladda om sidan.</p>')});
 }
