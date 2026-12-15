@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0c0c0c">
 <title>Komplex analys</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,9 +15,8 @@
    PICTURE: a grid of colour-field tiles, each carrying the theorem's key formula large, name in caps below.
    COLOUR and TYPE: white and near-black, muted nature fields (glacier, sage, teal, amber, clay, stone); Archivo expanded 800 caps + Archivo 400.
    LAYOUT: thin top bar of text links, full-width tile grid, product page = colour panel + statement, proof below. */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f1f1ee);--mute:light-dark(#6b6b6b,#9a9a96);--line:light-dark(#e3e3e0,#262626);--soft:light-dark(#f4f4f2,#161616);--acc:light-dark(#1f4a4f,#8fc9c4);--fig:none}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--fig:invert(1) hue-rotate(180deg)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--fig:invert(1) hue-rotate(180deg)}}
+:root,:root[data-theme]{color-scheme:dark;--bg:#0c0c0c;--ink:#f1f1ee;--mute:#9a9a96;--line:#262626;--soft:#161616;--acc:#8fc9c4;--fig:invert(1) hue-rotate(180deg)}
+html{background:var(--bg)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
@@ -82,7 +83,7 @@ button{font:inherit;color:inherit}
 .sw mjx-container{margin:0!important}.sw mjx-container svg{max-width:100%;height:auto}
 .src{font-size:13px;color:var(--mute);margin:0 0 18px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
-.btn{min-height:46px;padding:0 22px;border:1.5px solid var(--ink);background:var(--bg);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.btn{min-height:46px;padding:0 22px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
 .btn.solid{background:var(--ink);color:var(--bg)}
 .btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
 .pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
@@ -139,11 +140,10 @@ button{font:inherit;color:inherit}
 .proof{margin:10px 0}
 .proof>p:first-child>em:first-child{font-style:normal;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.05em;margin-right:4px}
 .src-note{display:none}
-.ink-magenta,.ink-red{color:var(--acc)}.ink-blue{color:light-dark(#23529e,#93b5ff)}.ink-green,.ink-rattat{color:light-dark(#2b7a3e,#86d49c)}
+.ink-magenta,.ink-red{color:var(--acc)}.ink-blue{color:#93b5ff}.ink-green,.ink-rattat{color:#86d49c}
 a.ref{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}a.ref:hover,a.ref:focus-visible{color:var(--acc)}
 .row.hit>summary{animation:hit 1.6s ease-out}@keyframes hit{from{background:var(--soft)}}
-.body img,#pp img{max-width:100%;height:auto;display:block;margin:10px auto;filter:var(--fig);mix-blend-mode:multiply}
-:root[data-theme=dark] .body img,:root[data-theme=dark] #pp img{mix-blend-mode:normal}
+.body img,#pp img{max-width:100%;height:auto;display:block;margin:10px auto;filter:var(--fig);mix-blend-mode:screen}
 mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
 mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:6px 0;padding-block:2px}
 ol[type=a]>li::marker{content:counter(list-item,lower-alpha) ")  "}
