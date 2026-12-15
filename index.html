@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Komplex analys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>
+/* VOICE: a minimal streetwear drop store: confident, sparse, all-caps labels in brackets.
+   IDEA: every proof is a product in the drop; the course's proof list is the catalogue.
+   PICTURE: a grid of colour-field tiles, each carrying the theorem's key formula large, name in caps below.
+   COLOUR and TYPE: white and near-black, muted nature fields (glacier, sage, teal, amber, clay, stone); Archivo expanded 800 caps + Archivo 400.
+   LAYOUT: thin top bar of text links, full-width tile grid, product page = colour panel + statement, proof below. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c0c0c);--ink:light-dark(#0c0c0c,#f1f1ee);--mute:light-dark(#6b6b6b,#9a9a96);--line:light-dark(#e3e3e0,#262626);--soft:light-dark(#f4f4f2,#161616);--acc:light-dark(#1f4a4f,#8fc9c4);--fig:none}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--fig:invert(1) hue-rotate(180deg)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--fig:invert(1) hue-rotate(180deg)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+.caps{font-stretch:125%;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.05}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(4vw,16px);min-height:56px}
+.brand{font-size:19px;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav a,.bag{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:var(--ink);text-decoration:none;padding:10px 0;white-space:nowrap}
+.nav a[aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.bag{font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:600px){.top-in{gap:0 16px}.brand{flex-basis:100%;padding-top:4px}}
+</style>
+<header class="top"><div class="top-in">
+  <a class="brand caps" href="#">Komplex analys</a>
+  <nav class="nav" aria-label="Huvudmeny"><a href="#" data-r="hem">Bevis</a><a href="#satser" data-r="satser">Satser</a><a href="#ova" data-r="ova">Öva</a></nav>
+  <span class="bag" id="bag" title="Bevis du markerat att du kan">Kan 0/14</span>
+</div></header>
+
+<style>
+.band{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.h1{font-size:clamp(34px,6.4vw,64px);margin:0 0 14px;text-wrap:balance}
+.lede{max-width:60ch;color:var(--mute);margin:0;font-size:17px}
+.lab{font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 18px;margin-top:clamp(24px,4vw,44px)}
+.tile{display:block;color:var(--ink);text-decoration:none}
+.sw{position:relative;aspect-ratio:4/5;display:grid;place-items:center;overflow:hidden;padding:18px;color:var(--t)}
+.sw .g{font-size:clamp(19px,2.2vw,26px);text-align:center;max-width:100%;overflow:hidden}
+.sw .no{position:absolute;left:14px;top:12px;font-size:13px;font-weight:700;letter-spacing:.04em}
+.sw .ok{position:absolute;right:12px;top:10px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:3px 8px;background:var(--t);color:var(--c)}
+.tile .sw{transition:transform .25s}
+.tile:hover .sw{transform:scale(.985)}
+.tile .nm{margin-top:12px;font-size:15px;font-stretch:115%;font-weight:700;text-transform:uppercase;line-height:1.25}
+.tile .sub{font-size:13px;color:var(--mute);margin-top:3px}
+.c0{--c:#b9d3e3;--t:#11293a}.c1{--c:#b4c4a8;--t:#1c2a17}.c2{--c:#1f4a4f;--t:#e4f1ef}.c3{--c:#e6ad62;--t:#3a2306}
+.c4{--c:#c98f78;--t:#2e140b}.c5{--c:#e7e3da;--t:#1d1b17}.c6{--c:#2b2d42;--t:#e9e9f2}.c7{--c:#d5c4de;--t:#2d1d36}
+.sw{background:var(--c)}
+.foot{border-top:1px solid var(--line);color:var(--mute);font-size:13px}
+.foot p{margin:0;max-width:75ch}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 24px}
+.foot-by{color:var(--ink);font-weight:600}
+</style>
+<main id="main">
+<section id="v-hem" class="band"><div class="wrap">
+  <h1 class="h1 caps">Bevis från kursen Komplex analys</h1>
+  <p class="lede">MVE025 &amp; MVE295</p>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.prod .sw{aspect-ratio:1/1;position:sticky;top:76px}
+.prod .sw .g{font-size:clamp(26px,3.6vw,44px)}
+.pt{font-size:clamp(26px,4vw,44px);margin:6px 0 18px;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.sw mjx-container{margin:0!important}.sw mjx-container svg{max-width:100%;height:auto}
+.src{font-size:13px;color:var(--mute);margin:0 0 18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 6px}
+.btn{min-height:46px;padding:0 22px;border:1.5px solid var(--ink);background:var(--bg);font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:40px;padding-top:16px}
+.pager a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:10px 0}
+.pager a{min-width:0;hyphens:auto;overflow-wrap:anywhere}.pager a:last-child{text-align:right}
+.proofwrap{margin-top:34px;border-top:1.5px solid var(--ink);padding-top:10px}
+.proofwrap.hid .proof{filter:blur(7px);user-select:none;cursor:pointer}
+.proofwrap.hid::before{content:"Beviset är dolt. Tryck på det för att visa.";display:block;font-size:13px;color:var(--mute);margin-bottom:6px}
+@media(max-width:760px){.prod{grid-template-columns:minmax(0,1fr)}.prod .sw{position:relative;top:0;aspect-ratio:16/9}.pt{font-stretch:100%}}
+</style>
+<section id="v-bevis" class="band" hidden><div class="wrap" id="pp"></div></section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}
+.q{flex:1 1 280px;max-width:460px;min-height:46px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font:16px Archivo,sans-serif;padding:0 14px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;min-height:44px}
+.chk input{width:18px;height:18px;accent-color:var(--ink)}
+.lec{margin-top:36px}
+.lec h2{font-size:15px;font-stretch:115%;margin:0 0 4px;padding-bottom:8px;border-bottom:1.5px solid var(--ink)}
+.row{border-bottom:1px solid var(--line)}
+.row summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:13px 0;cursor:pointer;list-style:none}
+.row summary::-webkit-details-marker{display:none}
+.row .rn{font-weight:600}
+.row .rn::before{content:"+ ";color:var(--mute)}
+.row[open] .rn::before{content:"– "}
+.row .rm{font-size:13px;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.row .rb{font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--acc);margin-left:8px}
+.row .body{padding:0 0 18px}
+.empty{color:var(--mute);margin-top:28px}
+</style>
+<section id="v-satser" class="band" hidden><div class="wrap">
+  <p class="lab">[Alla satser]</p>
+  <h1 class="h1 caps">Satserna i anteckningarna</h1>
+  <p class="lede" id="slede">Varje sats i den ordning den kom på föreläsningarna, med beviset där det står direkt efter.</p>
+  <div class="tools">
+    <input class="q" id="q" type="search" placeholder="Sök sats, t.ex. Cauchy eller residy" aria-label="Sök bland satserna" autocomplete="off">
+    <label class="chk"><input type="checkbox" id="onlyp"> Bara med bevis</label>
+  </div>
+  <div id="lecs"></div>
+  <p class="empty" id="empty" hidden>Ingen sats matchar sökningen.</p>
+</div></section>
+</main>
+
+<style>
+/* the notes' own boxes */
+.box{margin:16px 0;padding:12px 16px 10px;border:1.5px solid var(--ink)}
+.box-title{margin:0 0 6px!important;font-size:13px}
+.box-kind{font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.box-kind::before{content:"["}.box-kind::after{content:"]"}
+.box-name{font-weight:600;margin-left:8px}
+.box-note{border-style:dashed;border-color:var(--mute)}
+.box-framed{border-width:1px;background:var(--soft)}
+.box-example{border:0;border-left:3px solid var(--acc)}
+.proof{margin:10px 0}
+.proof>p:first-child>em:first-child{font-style:normal;font-weight:700;text-transform:uppercase;font-size:13px;letter-spacing:.05em;margin-right:4px}
+.src-note{display:none}
+.ink-magenta,.ink-red{color:var(--acc)}.ink-blue{color:light-dark(#23529e,#93b5ff)}.ink-green,.ink-rattat{color:light-dark(#2b7a3e,#86d49c)}
+a.ref{color:inherit;text-decoration:underline dotted;text-underline-offset:3px;cursor:pointer}a.ref:hover,a.ref:focus-visible{color:var(--acc)}
+.row.hit>summary{animation:hit 1.6s ease-out}@keyframes hit{from{background:var(--soft)}}
+.body img,#pp img{max-width:100%;height:auto;display:block;margin:10px auto;filter:var(--fig);mix-blend-mode:multiply}
+:root[data-theme=dark] .body img,:root[data-theme=dark] #pp img{mix-blend-mode:normal}
+mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+mjx-container.wide{display:block!important;overflow-x:auto;overflow-y:hidden;max-width:100%;margin:6px 0;padding-block:2px}
+ol[type=a]>li::marker{content:counter(list-item,lower-alpha) ")  "}
+ol[type=i]>li::marker{content:counter(list-item,lower-roman) ")  "}
+hr{border:0;border-top:1px solid var(--line)}
+</style>
+<footer class="band foot"><div class="wrap"><div class="foot-row"><p class="foot-by">© 2026 Matilda Hellström</p><p>Komplex analys</p></div></div></footer>
+
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']],packages:{'[+]':['html','cancel','color','textmacros','enclose']},macros:{textsuperscript:['^{#1}',1],textcircled:['\\enclose{circle}{\\kern1mu{#1}\\kern1mu}',1]}},svg:{fontCache:'global',mtextInheritFont:true},startup:{typeset:false}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=['u_x=v_y','\\oint_\\gamma f\\,dz=0','f(a)=\\frac{1}{2\\pi i}\\oint\\frac{f(z)}{z-a}dz','f\'(a)=\\frac{1}{2\\pi i}\\oint\\frac{f(z)}{(z-a)^2}dz','|f|\\le M\\Rightarrow f\\equiv c','p(z_0)=0','\\sum_{0}^{\\infty}c_k(z-a)^k','(z-a)^m\\,g(z)','f(a_n)=g(a_n)','\\sum_{-\\infty}^{\\infty}c_k(z-a)^k','2\\pi i\\sum\\operatorname{Res}','Z-P','|g|<|f|','(z-a)f(z)\\to 0'];
+const NM=['Cauchy–Riemanns ekvationer','Cauchys sats','Cauchys integralformel','Cauchys integralformel för derivatan','Liouvilles sats','Algebrans fundamentalsats','Taylorutveckling','Klassifikation av nollställen','Identitetsprincipen','Laurentserieutveckling','Residysatsen','Argumentprincipen','Rouchés sats','Isolerade singulariteter'];
+let D=null,kan=new Set(),ovaMode=false;
+try{kan=new Set(JSON.parse(localStorage.getItem('ka-kan')||'[]'))}catch(e){}
+const save=()=>{try{localStorage.setItem('ka-kan',JSON.stringify([...kan]))}catch(e){}};
+const bag=()=>{$('#bag').textContent='Kan '+kan.size+'/14'};
+const fit=el=>el.querySelectorAll('mjx-container:not([display=true])').forEach(m=>{if(m.closest('.sw'))return;const p=m.parentElement.closest('p,li,td,div');if(p&&m.getBoundingClientRect().width>p.clientWidth+1)m.classList.add('wide')});
+const tex=(el)=>{if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(()=>MathJax.typesetPromise([el])).then(()=>fit(el)).catch(()=>{})};
+const two=n=>(n<9?'0':'')+(n+1);
+
+function grid(){
+  const g=$('#grid');
+  g.innerHTML=NM.map((n,i)=>`<a class="tile" href="#bevis-${i+1}"><div class="sw c${i%8}"><span class="no">${two(i)}</span>${kan.has(i)?'<span class="ok">Kan</span>':''}<span class="g">\\(\\displaystyle ${G[i]}\\)</span></div><div class="nm">${esc(n)}</div></a>`).join('');
+  tex(g);
+}
+function product(i,hide){
+  const p=D.proofs[i],pp=$('#pp');
+  const tmp=document.createElement('div');tmp.innerHTML=p.h;
+  const proofs=[...tmp.querySelectorAll(':scope > .proof')];
+  const pre=document.createElement('div');while(tmp.firstChild&&!(tmp.firstChild.classList&&tmp.firstChild.classList.contains('proof')))pre.appendChild(tmp.firstChild);
+  pp.innerHTML=`<div class="prod"><div class="sw c${i%8}"><span class="no">${two(i)} / 14</span><span class="g">\\(\\displaystyle ${G[i]}\\)</span></div>
+  <div><p class="lab">[Sats ${two(i)}]</p><h1 class="pt caps">${esc(p.t)}</h1><div id="stmt"></div>
+  <div class="acts"><button class="btn solid" id="tog" type="button"></button><button class="btn" id="kb" type="button" aria-pressed="${kan.has(i)}">${kan.has(i)?'Kan det ✓':'Jag kan det'}</button></div></div></div>
+  <div class="proofwrap" id="pw"></div>
+  <nav class="pager"><a href="#bevis-${(i+13)%14+1}">← ${esc(NM[(i+13)%14])}</a><a href="${ovaMode?'#ova':'#bevis-'+((i+1)%14+1)}">${ovaMode?'Nästa slumpade →':esc(NM[(i+1)%14])+' →'}</a></nav>`;
+  $('#stmt').append(pre);
+  const pw=$('#pw');while(tmp.firstChild)pw.appendChild(tmp.firstChild);
+  const set=h=>{pw.classList.toggle('hid',h);$('#tog').textContent=h?'Visa beviset':'Dölj beviset'};
+  set(!!hide);
+  $('#tog').onclick=()=>set(!pw.classList.contains('hid'));
+  pw.onclick=()=>{if(pw.classList.contains('hid'))set(false)};
+  $('#kb').onclick=e=>{kan.has(i)?kan.delete(i):kan.add(i);save();bag();e.currentTarget.setAttribute('aria-pressed',kan.has(i));e.currentTarget.textContent=kan.has(i)?'Kan det ✓':'Jag kan det'};
+  tex(pp);
+}
+let built=false;
+function satser(){
+  if(built)return;built=true;
+  let n=0,np=0;
+  $('#lecs').innerHTML=D.lectures.map((l,li)=>`<div class="lec" data-l="${li}"><h2 class="caps">${esc(l.t)}</h2>${l.i.map((t,ti)=>{n++;if(t.pr)np++;
+    const name=t.n&&!/^\(|^sats$/i.test(t.n)?t.n:('Sats '+(t.n&&t.n.toLowerCase()!=='sats'?t.n:''));
+    return `<details class="row" data-p="${t.pr?1:0}" data-k="${li}.${ti}"><summary><span class="rn">${esc(name)}${t.pr?'<span class="rb">[Bevis]</span>':''}</span><span class="rm">${esc(t.p)}</span></summary><div class="body"></div></details>`}).join('')}</div>`).join('');
+  $('#slede').textContent=`Alla ${n} satser i den ordning de kom på föreläsningarna. ${np} av dem har beviset direkt efter i anteckningarna, och det följer med här.`;
+  const txt=new Map();
+  document.querySelectorAll('.row').forEach(r=>{const[a,b]=r.dataset.k.split('.').map(Number),t=D.lectures[a].i[b];
+    txt.set(r,(t.n+' '+D.lectures[a].t+' '+t.b.replace(/<[^>]+>/g,' ')).toLowerCase());
+    r.addEventListener('toggle',()=>{const bd=r.querySelector('.body');if(r.open&&!bd.dataset.done){bd.dataset.done=1;bd.innerHTML=t.b+t.pr;tex(bd)}})});
+  const filt=()=>{const q=$('#q').value.trim().toLowerCase(),op=$('#onlyp').checked;let any=0;
+    document.querySelectorAll('.lec').forEach(l=>{let v=0;l.querySelectorAll('.row').forEach(r=>{const ok=(!op||r.dataset.p==='1')&&(!q||txt.get(r).includes(q));r.hidden=!ok;if(ok)v++});l.hidden=!v;any+=v});
+    $('#empty').hidden=!!any};
+  $('#q').addEventListener('input',filt);$('#onlyp').addEventListener('change',filt);
+}
+function route(){
+  const h=location.hash.slice(1);let v='hem';
+  ['hem','bevis','satser'].forEach(k=>$('#v-'+k).hidden=true);
+  if(/^bevis-(\d+)$/.test(h)&&D){const i=+h.split('-')[1]-1;if(i>=0&&i<14){v='bevis';ovaMode=false;product(i,false)}}
+  else if(h==='ova'&&D){const pool=[...Array(14).keys()].filter(i=>!kan.has(i));const arr=pool.length?pool:[...Array(14).keys()];
+    const i=arr[Math.floor(Math.random()*arr.length)];ovaMode=true;history.replaceState(null,'','#bevis-'+(i+1));product(i,true);ovaMode=false;v='bevis'}
+  else if(h==='satser'&&D){v='satser';satser()}
+  if(v==='hem')grid();
+  $('#v-'+v).hidden=false;
+  document.querySelectorAll('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.r===(h==='ova'?'ova':v==='bevis'?'hem':v)));
+  window.scrollTo(0,0);
+}
+function gotoRef(label){
+  const norm=x=>x.toLowerCase().replace(/[\s\u00a0.]/g,'');
+  const key=norm(label);
+  if(location.hash!=='#satser'){history.pushState(null,'','#satser');route()}
+  const q=$('#q'),op=$('#onlyp');
+  if(q.value||op.checked){q.value='';op.checked=false;q.dispatchEvent(new Event('input'))}
+  const row=[...document.querySelectorAll('.row')].find(r=>{const n=norm(r.querySelector('.rn').firstChild.textContent);return n===key||(n.startsWith(key)&&!/\d/.test(n[key.length]))});
+  if(!row)return;
+  row.open=true;row.scrollIntoView({block:'start'});
+  document.querySelectorAll('.row.hit').forEach(r=>r.classList.remove('hit'));void row.offsetWidth;row.classList.add('hit');
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a.ref');if(!a)return;e.preventDefault();gotoRef(a.textContent)});
+bag();grid();
+window.addEventListener('hashchange',route);
+fetch('satser.json').then(r=>r.json()).then(j=>{D=j;route()}).catch(()=>{$('#grid').insertAdjacentHTML('afterend','<p class="empty">Kunde inte läsa in satserna. Ladda om sidan.</p>')});
+}
+</script>
+</body>
+</html>
